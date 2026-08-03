@@ -1,0 +1,14 @@
+{
+  "name": "opscare-workspace",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix clinic-public install && npm --prefix clinic-staff install",
+    "seed": "npm --prefix backend run seed",
+    "build": "npm --prefix clinic-public run build && npm --prefix clinic-staff run build",
+    "dev": "concurrently \"npm --prefix backend run dev\" \"npm --prefix clinic-public run dev\" \"npm --prefix clinic-staff run dev\"",
+    "start": "concurrently \"npm --prefix backend run start\" \"npm --prefix clinic-public run start\" \"npm --prefix clinic-staff run start\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.4"
+  }
+}
